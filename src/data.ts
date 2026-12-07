@@ -16,7 +16,7 @@ export type Project = {
   note?: string;
 };
 
-const STUDIO = "https://ferasportfolio.vercel.app";
+const STUDIO = "https://ferasstudio.vercel.app";
 
 export const projects: Project[] = [
   {
@@ -30,9 +30,12 @@ export const projects: Project[] = [
       "A Lagos estate agency site built around what renters and buyers actually struggle with: the full move-in cost on every listing, a title-document check on every sale, a price map and free inspection booking.",
     did: ["Research into Lagos rent fees and title documents", "UX and visual design", "React build with an owner dashboard"],
     stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-    cover: import.meta.env.BASE_URL + "work/ilemi-cover.webp",
+    cover: import.meta.env.BASE_URL + "work/brightdoor-cover.webp",
     tone: "bg-mint",
-    links: [{ label: "Open the site", href: `${STUDIO}/concepts/brightdoor` }],
+    links: [
+      { label: "Open the site", href: `${STUDIO}/concepts/brightdoor/` },
+      { label: "Case study", href: `${STUDIO}/work/brightdoor` },
+    ],
   },
   {
     slug: "sweetsips",
@@ -142,7 +145,7 @@ export const experience = [
 ];
 
 export const education = [
-  { what: "Product Management", where: "TS Academy", when: "In progress" },
+  { what: "Product Design", where: "TS Academy", when: "2026" },
   { what: "B.Sc. Computer Science", where: "ESTAM University", when: "2023 – 2026" },
   { what: "Diploma, Electrical Engineering", where: "Federal Polytechnic Ado-Ekiti", when: "2019 – 2022" },
 ];

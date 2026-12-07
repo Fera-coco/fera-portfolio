@@ -125,8 +125,10 @@ function ProjectRow({ p, flip }: { p: Project; flip: boolean }) {
         <div className="mt-6 flex flex-wrap gap-3">
           {p.links.map((l, i) => (
             <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer"
-              className={cx("rounded-full border-2 border-ink px-5 py-2.5 text-sm font-bold transition", i === 0 ? "bg-ink text-cream hover:bg-tangerine hover:text-ink" : "bg-paper hover:bg-sun")}>
-              {l.label} ↗
+              className={cx("group/l inline-flex items-center gap-3 rounded-full border-2 border-ink py-1.5 pl-5 pr-1.5 text-sm font-bold shadow-[3px_3px_0_#1E1C1A] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#1E1C1A]", i === 0 ? "bg-ink text-cream" : p.tone)}>
+              {l.label}
+              <span aria-hidden className={cx("flex h-8 w-8 items-center justify-center rounded-full text-base transition-transform duration-300 group-hover/l:rotate-45", i === 0 ? "bg-tangerine text-ink" : "bg-ink text-cream")}>↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ))}
         </div>
@@ -165,14 +167,14 @@ function About() {
           <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-ink/85">
             <p>I'm Segun-Babs Peace Oluwaferanmi, but everyone calls me Fera. I'm a frontend developer and UI/UX designer with a diploma in Electrical Engineering and a B.Sc. in Computer Science.</p>
             <p>Along the way I've worked in broadcast engineering and IT support at radio stations in Ibadan and Ado-Ekiti, and as a front-end and full-stack intern in Cotonou. I like work where the research, the design and the code all come from the same head.</p>
-            <p>Today I run Fera's Studio, where I build websites for small businesses, and I'm studying product management at TS Academy.</p>
+            <p>Today I run Fera's Studio, where I build websites for small businesses, and I've completed the product design programme at TS Academy.</p>
           </div>
           <div className="mt-8 rotate-[-1.5deg] rounded-2xl border-2 border-ink bg-sun p-5 shadow-[5px_5px_0_#1E1C1A]">
             <p className="eyebrow !text-ink">Currently</p>
             <ul className="mt-3 space-y-2 text-[15px]">
-              <li>🛠️ <span className="font-bold">Building</span> an online store for a Nigerian hair brand</li>
-              <li>📚 <span className="font-bold">Learning</span> product management at TS Academy</li>
-              <li>🎀 <span className="font-bold">Running</span> the Open Call: free websites for small businesses</li>
+              <li className="flex items-center gap-2.5"><NowIcon d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" /><span><span className="font-bold">Building</span> an online store for a Nigerian hair brand</span></li>
+              <li className="flex items-center gap-2.5"><NowIcon d="M5 12l4 4L19 6" /><span><span className="font-bold">Launching</span> five free Open Call websites for small businesses</span></li>
+              <li className="flex items-center gap-2.5"><NowIcon d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /><span><span className="font-bold">Designing</span> new UX case studies</span></li>
             </ul>
           </div>
         </div>
@@ -218,8 +220,16 @@ function Contact() {
       <a href={`mailto:${contact.email}`} className="mt-8 inline-block rounded-full border-2 border-ink bg-sun px-8 py-4 text-lg font-bold shadow-[5px_5px_0_#1E1C1A] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#1E1C1A]">{contact.email}</a>
       <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm font-bold">
         <CopyEmail email={contact.email} />
-        <a href={contact.studio} target="_blank" rel="noopener noreferrer" className="rounded-full border-2 border-ink bg-paper px-4 py-2 hover:bg-mint">Fera's Studio ↗</a>
+        <a href={contact.studio} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-mint py-1 pl-4 pr-1 shadow-[3px_3px_0_#1E1C1A] transition hover:-translate-y-0.5">Fera's Studio <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-cream">↗</span></a>
       </div>
     </section>
+  );
+}
+
+function NowIcon({ d }: { d: string }) {
+  return (
+    <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-paper">
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+    </span>
   );
 }
