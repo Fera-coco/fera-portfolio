@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { contact, education, experience, projects, skills, type Project, type Track } from "./data";
+import { contact, education, experience, groups, projects, skills, type Project, type Track } from "./data";
 import { CopyEmail, CotonouClock, CursorSticker, DragStack, Marquee, Reveal } from "./fun";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
@@ -42,7 +42,7 @@ function Header() {
 }
 
 function Hero() {
-  const stack = [projects[1], projects[0], projects[3]];
+  const stack = ["sweetsips", "brightdoor", "readsmartly"].map((slug) => projects.find((p) => p.slug === slug)!);
   return (
     <section id="top" className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 md:px-10 md:pt-20 lg:grid-cols-[1.15fr_1fr]">
       <div>
@@ -86,9 +86,29 @@ function Work() {
             ))}
           </div>
         </div>
-        <div className="mt-12 space-y-16 md:space-y-24">
-          {shown.map((p, i) => <Reveal key={p.slug}><ProjectRow p={p} flip={i % 2 === 1} /></Reveal>)}
-        </div>
+        <nav aria-label="Work sections" className="mt-8 flex flex-wrap gap-2">
+          {groups.filter((g) => shown.some((p) => p.group === g.id)).map((g) => (
+            <a key={g.id} href={`#work-${g.id}`} className="rounded-full border-2 border-ink bg-cream px-4 py-1.5 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-sun/60">
+              {g.eyebrow} <span className="text-muted">{shown.filter((p) => p.group === g.id).length}</span>
+            </a>
+          ))}
+        </nav>
+        {groups.map((g) => {
+          const list = shown.filter((p) => p.group === g.id);
+          if (!list.length) return null;
+          return (
+            <div key={g.id} id={`work-${g.id}`} className="scroll-mt-24 pt-16 md:pt-24">
+              <div className="border-t-2 border-ink pt-6">
+                <p className="eyebrow">{g.eyebrow}</p>
+                <h3 className="mt-2 font-serif text-4xl md:text-5xl">{g.title}</h3>
+                <p className="mt-2 max-w-2xl text-[17px] text-ink/75">{g.text}</p>
+              </div>
+              <div className="mt-10 space-y-16 md:space-y-24">
+                {list.map((p, i) => <Reveal key={p.slug}><ProjectRow p={p} flip={i % 2 === 1} /></Reveal>)}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -112,7 +132,7 @@ function ProjectRow({ p, flip }: { p: Project; flip: boolean }) {
           <span className="text-muted">{p.kind}</span>
           <span className={cx("rounded-full border-2 border-ink px-2.5 py-0.5", p.status === "Live" ? "bg-mint" : p.status === "In progress" ? "bg-sun" : "bg-lilac")}>{p.note ?? p.status}</span>
         </div>
-        <h3 className="mt-3 font-serif text-4xl md:text-5xl">{p.title}</h3>
+        <h4 className="mt-3 font-serif text-4xl md:text-5xl">{p.title}</h4>
         <p className="mt-3 text-[17px] leading-relaxed text-ink/80">{p.summary}</p>
         <p className="eyebrow mt-6">What I did</p>
         <ul className="mt-2 space-y-1.5">
