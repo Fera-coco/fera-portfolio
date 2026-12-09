@@ -1,6 +1,15 @@
 export type Track = "build" | "design";
 
+export type Group = "client" | "own" | "ux";
+
+export const groups: { id: Group; eyebrow: string; title: string; text: string }[] = [
+  { id: "client", eyebrow: "Client work", title: "Websites for real businesses", text: "Sites for business owners in Nigeria, including the five chosen for my studio's 2026 Open Call." },
+  { id: "own", eyebrow: "Concepts & my own products", title: "Things I built for myself", text: "Studio concepts, my thesis app, a brand site and my studio's own website." },
+  { id: "ux", eyebrow: "UX/UI case studies", title: "Product design", text: "Research, user flows and interface design in Figma." },
+];
+
 export type Project = {
+  group: Group;
   slug: string;
   title: string;
   year: string;
@@ -17,9 +26,106 @@ export type Project = {
 };
 
 const STUDIO = "https://ferasstudio.vercel.app";
+const BASE = import.meta.env.BASE_URL + "work/";
 
 export const projects: Project[] = [
   {
+    group: "client",
+    slug: "superb-naturals",
+    title: "Superb Naturals",
+    year: "2026",
+    tracks: ["build", "design"],
+    kind: "E-commerce · Open Call 2026",
+    status: "Live",
+    summary:
+      "An online store for a Nigerian natural hair care brand, with a cart, delivery by location and bank-transfer checkout that ends on the owner's WhatsApp.",
+    did: ["Web design", "Front-end development", "Domain, SEO and Google Search setup"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Vercel"],
+    cover: BASE + "oc-superb.webp",
+    tone: "bg-mint",
+    links: [
+      { label: "Live site", href: "https://superbnaturals.com.ng" },
+      { label: "Case study", href: `${STUDIO}/work/superb-naturals` },
+    ],
+  },
+  {
+    group: "client",
+    slug: "wogvintage-hub",
+    title: "WOGVINTAGE HUB",
+    year: "2026",
+    tracks: ["build", "design"],
+    kind: "Fashion website · Open Call 2026",
+    status: "Live",
+    summary:
+      "A website for a Nigerian vintage shirt seller where every piece is one of a kind, with a bag and checkout that sends the order to his WhatsApp.",
+    did: ["Web design", "Front-end development", "Admin for the owner to add pieces"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Sanity", "Cloudflare Pages"],
+    cover: BASE + "oc-wog.webp",
+    tone: "bg-sky",
+    links: [
+      { label: "Live site", href: "https://wogvintage-hub.pages.dev/" },
+      { label: "Case study", href: `${STUDIO}/work/wogvintage-hub` },
+    ],
+  },
+  {
+    group: "client",
+    slug: "osy-fashion-home",
+    title: "O.S.Y Fashion Home",
+    year: "2026",
+    tracks: ["build", "design"],
+    kind: "Fashion website · Open Call 2026",
+    status: "In progress",
+    summary:
+      "A website for a made-to-measure womenswear designer, built around custom orders: customers send the style they want and their measurements online.",
+    did: ["Web design", "Front-end development", "Custom order and measurement flow"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    cover: BASE + "oc-osy.webp",
+    tone: "bg-pink",
+    links: [
+      { label: "Preview", href: `${STUDIO}/demos/osy-fashion-home/` },
+      { label: "Case study", href: `${STUDIO}/work/osy-fashion-home` },
+    ],
+  },
+  {
+    group: "client",
+    slug: "bizqueen-cleaning",
+    title: "BizQueen Cleaning Services",
+    year: "2026",
+    tracks: ["build", "design"],
+    kind: "Service website · Open Call 2026",
+    status: "In progress",
+    summary:
+      "A website for a deep and industrial cleaning company in Lagos, led by before-and-after photos of real jobs, with quotes on WhatsApp.",
+    did: ["Web design", "Front-end development", "Quote form that sends to WhatsApp"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    cover: BASE + "oc-bizqueen.webp",
+    tone: "bg-sun",
+    links: [
+      { label: "Preview", href: `${STUDIO}/demos/bizqueen-cleaning/` },
+      { label: "Case study", href: `${STUDIO}/work/bizqueen-cleaning` },
+    ],
+  },
+  {
+    group: "client",
+    slug: "alert-ng",
+    title: "ALERT NG",
+    year: "2026",
+    tracks: ["build", "design"],
+    kind: "Product waitlist website · Open Call 2026",
+    status: "In progress",
+    summary:
+      "A waitlist website for ALERT NG, a security alert app in development by DAMS Technologies, explaining the app and collecting early sign-ups.",
+    did: ["Two design directions, one chosen by the client", "Front-end development", "Waitlist sign-up flow"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    cover: BASE + "oc-alertng.webp",
+    tone: "bg-tangerine",
+    links: [
+      { label: "Preview", href: `${STUDIO}/demos/alert-ng-concept/` },
+      { label: "Case study", href: `${STUDIO}/work/alert-ng` },
+    ],
+  },
+  {
+    group: "own",
     slug: "brightdoor",
     title: "Brightdoor Homes",
     year: "2026",
@@ -38,6 +144,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    group: "own",
     slug: "sweetsips",
     title: "SweetSips",
     year: "2025 · redesigned 2026",
@@ -56,6 +163,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    group: "client",
     slug: "gracelink",
     title: "Gracelink Empire",
     year: "2026",
@@ -72,6 +180,7 @@ export const projects: Project[] = [
     note: "Launching soon",
   },
   {
+    group: "own",
     slug: "readsmartly",
     title: "ReadSmartly",
     year: "2026",
@@ -90,6 +199,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    group: "ux",
     slug: "we-go",
     title: "WE-GO",
     year: "2026",
@@ -105,6 +215,7 @@ export const projects: Project[] = [
     links: [{ label: "Case study", href: `${STUDIO}/work/we-go` }],
   },
   {
+    group: "ux",
     slug: "temu",
     title: "Compare Before Buying",
     year: "2026",
@@ -120,6 +231,7 @@ export const projects: Project[] = [
     links: [{ label: "Case study", href: `${STUDIO}/work/temu-product-comparison` }],
   },
   {
+    group: "own",
     slug: "studio",
     title: "Fera's Studio",
     year: "2026",
