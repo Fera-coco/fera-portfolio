@@ -56,6 +56,12 @@ export function DragStack({ cards }: { cards: { key: string; img: string; label:
   const drag = useRef<{ i: number; sx: number; sy: number; ox: number; oy: number } | null>(null);
 
   const down = (i: number) => (e: React.PointerEvent) => {
+    // On phones, a tap brings the card to the front; dragging would block scrolling.
+    if (e.pointerType !== "mouse") {
+      setOrder((o) => [...o.filter((x) => x !== i), i]);
+      setMoved(true);
+      return;
+    }
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     drag.current = { i, sx: e.clientX, sy: e.clientY, ox: pos[i].dx, oy: pos[i].dy };
     setOrder((o) => [...o.filter((x) => x !== i), i]);
@@ -74,7 +80,7 @@ export function DragStack({ cards }: { cards: { key: string; img: string; label:
   };
 
   return (
-    <div className="relative mx-auto h-[340px] w-full max-w-[460px] touch-none select-none sm:h-[400px]">
+    <div className="relative mx-auto h-[340px] w-full max-w-[460px] select-none [@media(pointer:fine)]:touch-none sm:h-[400px]">
       {cards.map((c, i) => (
         <div
           key={c.key}
@@ -95,8 +101,8 @@ export function DragStack({ cards }: { cards: { key: string; img: string; label:
           <p className="px-1 pt-1.5 text-[13px] font-bold">{c.label}</p>
         </div>
       ))}
-      <span className="absolute -right-2 top-2 z-10 rotate-12 rounded-full border-2 border-ink bg-lilac px-3 py-1 text-sm font-bold" aria-hidden>
-        {moved ? "You found the fun part" : "Psst, drag us"}
+      <span className="absolute right-0 top-2 z-10 rotate-12 sm:-right-2 rounded-full border-2 border-ink bg-lilac px-3 py-1 text-sm font-bold" aria-hidden>
+        {moved ? "You found the fun part" : finePointer() ? "Psst, drag us" : "Psst, tap us"}
       </span>
       {moved && (
         <button
