@@ -47,8 +47,8 @@ export function Marquee({ items }: { items: string[] }) {
 export function DragStack({ cards }: { cards: { key: string; img: string; label: string; tone: string }[] }) {
   const start = [
     { x: 0, y: 0, r: -6 },
-    { x: 22, y: 30, r: 4 },
-    { x: 8, y: 58, r: -2 },
+    { x: 22, y: 16, r: 4 },
+    { x: 8, y: 32, r: -2 },
   ];
   const [pos, setPos] = useState(start.map((p) => ({ dx: 0, dy: 0, r: p.r })));
   const [order, setOrder] = useState([0, 1, 2]);
@@ -80,7 +80,7 @@ export function DragStack({ cards }: { cards: { key: string; img: string; label:
   };
 
   return (
-    <div className="relative mx-auto h-[340px] w-full max-w-[460px] select-none [@media(pointer:fine)]:touch-none sm:h-[400px]">
+    <div className="relative mx-auto h-[min(calc(74vw+56px),420px)] w-full max-w-[460px] select-none [@media(pointer:fine)]:touch-none sm:h-[420px]">
       {cards.map((c, i) => (
         <div
           key={c.key}
