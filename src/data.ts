@@ -4,7 +4,7 @@ export type Group = "client" | "own" | "ux";
 
 export const groups: { id: Group; eyebrow: string; title: string; text: string }[] = [
   { id: "client", eyebrow: "Client work", title: "Websites for real businesses", text: "Sites for business owners in Nigeria, including the five chosen for my studio's 2026 Open Call." },
-  { id: "own", eyebrow: "Concepts & my own products", title: "Things I built for myself", text: "Studio concepts, my thesis app, a brand site and my studio's own website." },
+  { id: "own", eyebrow: "Concepts & my own products", title: "Things I built for myself", text: "Studio concepts, a community guide site, my thesis app, a brand site and my studio's own website." },
   { id: "ux", eyebrow: "UX/UI case studies", title: "Product design", text: "Research, user flows and interface design in Figma." },
 ];
 
@@ -23,6 +23,7 @@ export type Project = {
   tone: string; // tile colour
   links: { label: string; href: string }[];
   note?: string;
+  shots?: { src: string; alt: string; phone?: boolean }[];
 };
 
 const STUDIO = "https://ferasstudio.vercel.app";
@@ -122,6 +123,35 @@ export const projects: Project[] = [
     links: [
       { label: "Preview", href: `${STUDIO}/demos/alert-ng-concept/` },
       { label: "Case study", href: `${STUDIO}/work/alert-ng` },
+    ],
+  },
+  {
+    group: "own",
+    slug: "404-found",
+    title: "404 Found",
+    year: "2026",
+    tracks: ["build", "design"],
+    kind: "Community guide site · My own product",
+    status: "In progress",
+    summary:
+      "A site that turns \"404 not found\" into found: step-by-step checklists for Nigerian paperwork like NIN, BVN and passports, built from official sources, where people who just did it add what actually happened. Visitors can switch between four colour themes.",
+    did: ["Product idea and UX design", "Illustrated, mobile-first interface with four colour themes", "Next.js build", "Supabase database for questions, answers and confirmations"],
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Vercel"],
+    cover: BASE + "404-cover.webp",
+    tone: "bg-mint",
+    links: [{ label: "Live site", href: "https://404-found-dusky.vercel.app" }],
+    shots: [
+      { src: BASE + "404/themes-desktop.webp", alt: "404 Found home in its four colour themes: green, blue, tangerine and magenta" },
+      { src: BASE + "404/d-thread.webp", alt: "404 Found checklist for getting a NIN" },
+      { src: BASE + "404/themes-phone.webp", alt: "404 Found on a phone in all four colour themes" },
+      { src: BASE + "404/m-home.webp", alt: "404 Found home on a phone", phone: true },
+      { src: BASE + "404/d-papers.webp", alt: "404 Found Papers section" },
+      { src: BASE + "404/m-thread.webp", alt: "404 Found checklist on a phone", phone: true },
+      { src: BASE + "404/d-thread-blue.webp", alt: "404 Found checklist in the blue theme" },
+      { src: BASE + "404/m-thread-magenta.webp", alt: "404 Found checklist on a phone in the magenta theme", phone: true },
+      { src: BASE + "404/d-search.webp", alt: "404 Found search results for passport" },
+      { src: BASE + "404/m-ask.webp", alt: "404 Found ask form on a phone", phone: true },
+      { src: BASE + "404/d-ask.webp", alt: "404 Found form to ask a new question" },
     ],
   },
   {
