@@ -142,6 +142,15 @@ function ProjectRow({ p, flip }: { p: Project; flip: boolean }) {
           {p.stack.map((s) => <span key={s} className="rounded-full bg-cream px-3 py-1 text-[13px] font-semibold ring-1 ring-ink/15">{s}</span>)}
           {p.tracks.map((t) => <span key={t} className={cx("rounded-full px-3 py-1 text-[13px] font-bold", t === "build" ? "bg-pink/25" : "bg-sky/25")}>{t === "build" ? "Build" : "Design"}</span>)}
         </div>
+        {p.shots && (
+          <div className="-mx-1 mt-6 flex snap-x gap-3 overflow-x-auto px-1 pb-3" aria-label={`More screens from ${p.title}`}>
+            {p.shots.map((s) => (
+              <a key={s.src} href={s.src} target="_blank" rel="noopener noreferrer" className="shrink-0 snap-start">
+                <img src={s.src} alt={s.alt} loading="lazy" className={cx("h-36 w-auto rounded-lg border-2 border-ink bg-paper object-cover object-top md:h-40", s.phone && "aspect-[390/844]")} />
+              </a>
+            ))}
+          </div>
+        )}
         <div className="mt-6 flex flex-wrap gap-3">
           {p.links.map((l, i) => (
             <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer"
