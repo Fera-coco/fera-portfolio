@@ -17,4 +17,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://fera-designs.vercel.app/sitemap.xml
+Sitemap: https://ferababs.vercel.app/sitemap.xml
