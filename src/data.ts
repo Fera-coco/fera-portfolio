@@ -195,7 +195,7 @@ export const projects: Project[] = [
   {
     group: "client",
     slug: "gracelink",
-    title: "Gracelink Empire",
+    title: "GL Hairs Store",
     year: "2026",
     tracks: ["build"],
     kind: "E-commerce · Client project",
